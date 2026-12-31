@@ -20,14 +20,12 @@ type NavItem = {
   label: string;
   short: string;
   icon: typeof LayoutDashboard;
-  adminOnly?: boolean;
 };
 
 const nav: NavItem[] = [
   { to: "/", label: "Dasbor", short: "Dasbor", icon: LayoutDashboard },
   { to: "/riwayat", label: "Riwayat absen", short: "Riwayat", icon: History },
   { to: "/izin", label: "Izin & cuti", short: "Izin", icon: CalendarDays },
-  { to: "/karyawan", label: "Rekap karyawan", short: "Rekap", icon: ShieldCheck, adminOnly: true },
   { to: "/akun", label: "Akun saya", short: "Akun", icon: UserRound },
 ];
 
@@ -60,15 +58,9 @@ function Brand() {
   );
 }
 
-function NavList({
-  items,
-  onNavigate,
-}: {
-  items: NavItem[];
-  onNavigate?: () => void;
-}) {
+function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   return (
-    <nav aria-label="Navigasi utama" className="flex flex-col gap-1">
+    <nav aria-label="Navigasi portal karyawan" className="flex flex-col gap-1">
       {items.map((item) => (
         <NavLink
           key={item.to}
@@ -109,14 +101,14 @@ function UserBlock({ compact = false }: { compact?: boolean }) {
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">{user?.name || user?.email}</span>
         <span className="block truncate text-xs text-muted-foreground">
-          {isAdmin ? "Admin" : "Karyawan"}
+          {isAdmin ? "Karyawan · akses admin" : "Karyawan"}
         </span>
       </span>
       <button
         type="button"
         onClick={handleLogout}
         className="flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-        aria-label="Keluar dari akun"
+        aria-label="Keluar dari akun karyawan"
       >
         <LogOut className="size-[18px]" aria-hidden="true" />
       </button>
@@ -137,7 +129,6 @@ export default function AppShell({
 }) {
   const [open, setOpen] = useState(false);
   const { isAdmin, user } = useAuth();
-  const items = nav.filter((item) => !item.adminOnly || isAdmin);
 
   return (
     <div className="min-h-screen bg-background">
@@ -151,9 +142,19 @@ export default function AppShell({
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col justify-between border-r border-border bg-card px-4 py-5 lg:flex">
         <div className="flex flex-col gap-6">
           <Brand />
-          <NavList items={items} />
+          <NavList items={nav} />
         </div>
-        <UserBlock />
+        <div className="space-y-3">
+          {isAdmin ? (
+            <Link
+              to="/admin"
+              className="flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              <ShieldCheck className="size-4" aria-hidden="true" /> Portal admin
+            </Link>
+          ) : null}
+          <UserBlock />
+        </div>
       </aside>
 
       <div className="lg:pl-60">
@@ -172,8 +173,17 @@ export default function AppShell({
                     <SheetTitle className="sr-only">Menu navigasi</SheetTitle>
                   </SheetHeader>
                   <div className="flex h-full flex-col justify-between gap-6 pb-[env(safe-area-inset-bottom)]">
-                    <div className="mt-6">
-                      <NavList items={items} onNavigate={() => setOpen(false)} />
+                    <div className="mt-6 space-y-3">
+                      <NavList items={nav} onNavigate={() => setOpen(false)} />
+                      {isAdmin ? (
+                        <Link
+                          to="/admin"
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                        >
+                          <ShieldCheck className="size-4" aria-hidden="true" /> Portal admin
+                        </Link>
+                      ) : null}
                     </div>
                     <UserBlock />
                   </div>
@@ -190,10 +200,7 @@ export default function AppShell({
           </div>
         </header>
 
-        <main
-          id="main"
-          className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10 lg:pt-10"
-        >
+        <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10 lg:pt-10">
           <div className="mb-5 flex flex-col gap-3 lg:mb-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0">
               <h1 className="text-[22px] font-bold leading-tight sm:text-3xl">{title}</h1>
@@ -217,7 +224,7 @@ export default function AppShell({
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         <ul className="flex items-stretch">
-          {items.map((item) => (
+          {nav.map((item) => (
             <li key={item.to} className="flex-1">
               <NavLink
                 to={item.to}

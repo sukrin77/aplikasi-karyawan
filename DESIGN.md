@@ -61,6 +61,9 @@ Satu jenis kartu: latar putih, garis 1px `border`, radius 10px, tanpa bayangan b
 ## Mode HP
 Dirancang HP lebih dulu: navigasi bawah (tab bar) setinggi 56px dengan label singkat, sasaran sentuh minimal 44px, judul 22px, jam 36px. Tabel absensi dan daftar karyawan berubah menjadi kartu bertumpuk di bawah 768px, tanpa geser horizontal. Konten diberi jarak bawah 7rem agar tidak tertutup tab bar; input 16px agar iOS tidak memperbesar halaman.
 
+## Dua portal
+Aplikasi dibagi dua area yang terpisah tegas. Portal karyawan (`/masuk`, dasbor, riwayat, izin, akun) bernuansa tenang dengan header putih. Portal admin (`/admin/masuk`, `/admin/*`) memakai bilah atas hijau tua penuh di HP, lencana "Admin" di logo, dan navigasi bawah sendiri: Hari ini, Izin, Karyawan, Akun. Karyawan tidak pernah melihat menu admin; admin bisa berpindah portal lewat tautan "Portal karyawan".
+
 ## Do's and Don'ts
 - Jangan pakai bayangan tebal, gradien latar, atau ikon dekoratif di setiap judul.
 - Status selalu tampil sebagai chip kecil berteks, tidak hanya warna.

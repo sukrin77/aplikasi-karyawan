@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Loader2, ShieldCheck } from "lucide-react";
 import { db } from "@/lib/db";
 import { useAuth } from "@/lib/auth";
 import { ensureProfile } from "@/lib/profile";
@@ -164,7 +164,10 @@ export default function Login() {
             </button>
           </div>
 
-          <h2 className="mt-7 text-2xl font-bold">
+          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Portal karyawan
+          </p>
+          <h2 className="mt-1 text-2xl font-bold">
             {mode === "masuk" ? "Masuk ke akun Anda" : "Buat akun karyawan"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -243,9 +246,17 @@ export default function Login() {
           </form>
 
           <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-            Lupa kata sandi? Hubungi admin untuk mendapatkan kata sandi sementara. Akun admin
-            ditandai oleh pemilik website di tab Data.
+            Lupa kata sandi? Hubungi admin kehadiran untuk mendapatkan kata sandi sementara.
           </p>
+
+          <div className="mt-5 border-t border-border pt-2">
+            <Link
+              to="/admin/masuk"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              <ShieldCheck className="size-4" aria-hidden="true" /> Masuk ke portal admin
+            </Link>
+          </div>
         </div>
       </section>
     </div>

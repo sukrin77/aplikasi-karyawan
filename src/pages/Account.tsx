@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Loader2, LogOut, Save } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Loader2, LogOut, Save, ShieldCheck } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { db } from "@/lib/db";
 import { useAuth } from "@/lib/auth";
@@ -220,6 +220,29 @@ export default function Account() {
               <LogOut className="size-4" aria-hidden="true" /> Keluar dari akun
             </Button>
           </section>
+
+          {isAdmin ? (
+            <section className="rounded-xl border border-primary/30 bg-primary/5 p-5" aria-labelledby="admin-portal-heading">
+              <h2 id="admin-portal-heading" className="flex items-center gap-2 text-base font-semibold text-primary">
+                <ShieldCheck className="size-4" aria-hidden="true" /> Portal admin
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Akun Anda juga admin kehadiran. Rekap tim, persetujuan izin, dan daftar karyawan ada di
+                portal terpisah agar tampilan karyawan tetap sederhana.
+              </p>
+              <Button asChild variant="outline" size="lg" className="mt-4 min-h-11 w-full">
+                <Link to="/admin">Buka portal admin</Link>
+              </Button>
+            </section>
+          ) : (
+            <section className="rounded-xl border border-border bg-card p-5">
+              <h2 className="text-base font-semibold">Butuh rekap tim?</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Rekap seluruh karyawan dan persetujuan izin dikelola admin kehadiran lewat portal admin
+                terpisah. Hubungi admin bila data kehadiran Anda perlu dikoreksi.
+              </p>
+            </section>
+          )}
         </div>
       </div>
     </AppShell>
