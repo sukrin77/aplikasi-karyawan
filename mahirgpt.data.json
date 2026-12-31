@@ -1,0 +1,22 @@
+{
+  "collections": {
+    "profiles": {
+      "read": "own",
+      "create": "visitor",
+      "update": "own",
+      "delete": "admin"
+    },
+    "attendance": {
+      "read": "own",
+      "create": "visitor",
+      "update": "own",
+      "delete": "admin"
+    },
+    "leaves": {
+      "read": "own",
+      "create": "visitor",
+      "update": "admin",
+      "delete": "admin"
+    }
+  }
+}
